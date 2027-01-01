@@ -1,6 +1,6 @@
-import time
 
 import pytest
+
 from youtube_chat_bot.response_router import ResponseRouter
 
 
@@ -84,7 +84,7 @@ class TestRouterModeAi:
         class SpyAI(FakeAI):
             async def generate(self, author, message, keyword_match=""):
                 calls.append(message)
-                return None
+                return
 
         r = make_router(ai=SpyAI())
         assert await r.decide("Joao", "kkkkkk", mode="ai") is None
