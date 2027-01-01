@@ -1,8 +1,8 @@
 import copy
 
 import pytest
-from youtube_chat_bot.bot import YoutubeChatBot
 
+from youtube_chat_bot.bot import YoutubeChatBot
 
 BASE_CONFIG = {
     "channel": {"name": "tviebt"},
