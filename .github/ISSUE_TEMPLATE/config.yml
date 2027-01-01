@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Relatar uma vulnerabilidade
+    url: https://github.com/ariellaureanorosas/youtube-chat-bot/blob/master/SECURITY.md
+    about: Envie detalhes de segurança pelo relato privado, sem abrir uma issue pública.
