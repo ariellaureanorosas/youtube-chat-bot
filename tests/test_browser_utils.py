@@ -1,4 +1,8 @@
-from youtube_chat_bot.browser_utils import ANTI_DETECT_SCRIPT, BROWSER_PATH, find_browser
+from youtube_chat_bot.browser_utils import (
+    ANTI_DETECT_SCRIPT,
+    BROWSER_PATH,
+    find_browser,
+)
 
 
 def test_find_browser_returns_string():
