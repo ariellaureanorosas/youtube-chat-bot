@@ -1,28 +1,21 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/readme-hero.svg" alt="youtube-chat-bot" width="100%" />
+</p>
 
-# 🤖 YouTube Chat Bot — TV IEBT
+<p align="center">
+  <a href="https://github.com/ariellaureanorosas/youtube-chat-bot/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ariellaureanorosas/youtube-chat-bot/ci.yml?branch=master&style=flat-square&label=CI" /></a> <a href="LICENSE"><img alt="licen%C3%A7a" src="https://img.shields.io/badge/licen%C3%A7a-MIT-ef4444?style=flat-square" /></a> <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square" /> <img alt="OBS" src="https://img.shields.io/badge/OBS-integrado-8b5cf6?style=flat-square" />
+</p>
 
-**Respostas automáticas e naturais no chat ao vivo, com IA e integração ao OBS Studio.**
+<p align="center">
+  <a href="#destaques">Destaques</a> · <a href="#como-usar">Como usar</a> · <a href="#configuracao">Configuração</a> · <a href="#obs">OBS Studio</a> · <a href="#desenvolvimento">Desenvolvimento</a>
+</p>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/ariellaureanorosas/youtube-chat-bot/ci.yml?branch=master&style=flat-square&label=CI)](https://github.com/ariellaureanorosas/youtube-chat-bot/actions/workflows/ci.yml)
-[![CodeQL](https://img.shields.io/github/actions/workflow/status/ariellaureanorosas/youtube-chat-bot/codeql.yml?branch=master&style=flat-square&label=CodeQL)](https://github.com/ariellaureanorosas/youtube-chat-bot/actions/workflows/codeql.yml)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue?style=flat-square)](https://www.python.org/downloads/)
-[![Windows](https://img.shields.io/badge/plataforma-Windows-0078D6?style=flat-square)](#como-usar)
+| **106**<br><sub>testes</sub> | **55%**<br><sub>cobertura mínima</sub> | **IA + regras**<br><sub>modos de resposta</sub> | **MIT**<br><sub>licença</sub> |
+| :---: | :---: | :---: | :---: |
 
-[Como usar](#como-usar) · [Configuração](#configuracao) · [OBS Studio](#obs) · [Problemas comuns](#problemas-comuns) · [Desenvolvimento](#desenvolvimento)
+---
 
-</div>
-
-Bot de chat ao vivo para YouTube que responde automaticamente às mensagens dos
-espectadores durante as lives. Usa **Playwright** para automação do chat e
-**IA (via API NVIDIA / OpenCode Zen)** para gerar respostas naturais e variadas.
-
-Inclui **interface gráfica com ícone na bandeja do sistema** para controle
-facilitado do bot, e **modo OBS integrado** que inicia/para automaticamente
-conforme a transmissão ao vivo do OBS Studio — tudo em um único aplicativo.
-
-## ✨ Destaques
+## Destaques
 
 - **Respostas inteligentes com IA** — variadas e naturais, nos modos IA total, híbrido (keywords + IA) ou regras fixas.
 - **Integração com o OBS Studio** — o bot inicia e para junto com a transmissão ao vivo.
@@ -33,7 +26,7 @@ conforme a transmissão ao vivo do OBS Studio — tudo em um único aplicativo.
 
 <a id="como-usar"></a>
 
-## 🚀 Como usar
+## Como usar
 
 ### 1. Instalar dependências
 
@@ -129,7 +122,7 @@ python -m youtube_chat_bot.bot
 
 <a id="configuracao"></a>
 
-## ⚙️ Configuração
+## Configuração
 
 Edite o `config.yaml` manualmente ou pela aba "Config" na interface gráfica
 (use o [`config.yaml.example`](config.yaml.example) como ponto de partida):
@@ -169,7 +162,7 @@ O system prompt no `config.yaml` define a personalidade do bot. Por padrão:
 
 <a id="obs"></a>
 
-## 🎥 OBS Studio (opcional)
+## OBS Studio (opcional)
 
 Para usar o modo OBS, ative o WebSocket no OBS Studio:
 
@@ -200,7 +193,7 @@ Gera um único executável em `dist/`:
 
 <a id="problemas-comuns"></a>
 
-## 🛠 Problemas comuns
+## Problemas comuns
 
 **O bot não encontra o navegador:**
 O `browser_utils.py` procura Brave, Chrome e Chromium em locais comuns.
@@ -230,7 +223,7 @@ o ícone fica só na bandeja — clique em "Abrir" para mostrar a janela.
 
 <a id="desenvolvimento"></a>
 
-## 💻 Desenvolvimento
+## Desenvolvimento
 
 **Tecnologias:** Python 3.11+, Playwright (automação de navegador), aiohttp
 (cliente HTTP async), IA via API NVIDIA / OpenCode Zen, PySide6 (interface
@@ -264,7 +257,7 @@ a módulos especializados:
 
 <a id="estrutura"></a>
 
-## 🗂 Estrutura do projeto
+## Estrutura do projeto
 
 ```
 youtube-chat-bot/
