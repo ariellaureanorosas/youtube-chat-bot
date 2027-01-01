@@ -5,12 +5,11 @@ import sys
 import time
 from datetime import datetime
 
-from playwright.async_api import async_playwright, Page
+from playwright.async_api import Page, async_playwright
 
 from youtube_chat_bot.ai_responder import AIResponder
-from youtube_chat_bot.browser_utils import BROWSER_PATH, ANTI_DETECT_SCRIPT
+from youtube_chat_bot.browser_utils import ANTI_DETECT_SCRIPT, BROWSER_PATH
 from youtube_chat_bot.config import (
-    CONFIG_PATH,
     LOG_DIR,
     PROFILE_DIR,
     RESPONDED_PATH,
@@ -47,7 +46,7 @@ class YoutubeChatBot:
                 + ". Ficaremos felizes em te receber! 🙏"
             )
         else:
-            self.resposta_horario: str = (
+            self.resposta_horario = (
                 "Para saber os horários dos nossos cultos, acompanhe "
                 "as nossas redes sociais oficiais. Deus abençoe! 🙏"
             )
