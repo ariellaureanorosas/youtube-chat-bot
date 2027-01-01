@@ -14,7 +14,9 @@ import re
 
 __all__ = ["LiveChatClient"]
 
-from playwright.async_api import Page
+import contextlib
+
+from playwright.async_api import Frame, Page
 
 log = logging.getLogger("youtube_chat_bot")
 
@@ -40,13 +42,11 @@ class LiveChatClient:
                 url, wait_until="domcontentloaded", timeout=25_000
             )
 
-            try:
+            with contextlib.suppress(Exception):
                 await page.wait_for_selector(
                     "ytd-watch-flexy, ytd-rich-item-renderer, #contents",
                     timeout=10_000,
                 )
-            except Exception:
-                pass
 
             video_id = None
 
@@ -228,7 +228,7 @@ class LiveChatClient:
         """Digita e envia uma resposta no chat, com fallbacks visual/JS."""
         log.info(f"-> {text}")
 
-        frames = [page] + [f for f in page.frames]
+        frames: list[Page | Frame] = [page, *page.frames]
         selectors = (
             "yt-live-chat-text-input-field-renderer div#input",
             "yt-live-chat-message-input-renderer #input",
@@ -253,7 +253,7 @@ class LiveChatClient:
                     await asyncio.sleep(0.3)
                     await inp.type(text, delay=0.05)
                     await asyncio.sleep(0.5)
-                    await target.keyboard.press("Enter")
+                    await page.keyboard.press("Enter")
                     await asyncio.sleep(1.5)
 
                     cleared = await target.evaluate("""
@@ -269,7 +269,7 @@ class LiveChatClient:
                         log.info("Enviado! (visual)")
                         return
 
-                    await target.keyboard.press("Enter")
+                    await page.keyboard.press("Enter")
                     await asyncio.sleep(1)
                     cleared = await target.evaluate("""
                         () => {
@@ -347,7 +347,7 @@ class LiveChatClient:
 
                 if result and result != "NF":
                     await asyncio.sleep(0.5)
-                    await target.keyboard.press("Enter")
+                    await page.keyboard.press("Enter")
                     await asyncio.sleep(1)
                     log.info("Enviado! (JS + Enter)")
                     return

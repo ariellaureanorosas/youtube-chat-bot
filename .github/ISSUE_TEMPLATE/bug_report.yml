@@ -1,0 +1,17 @@
+name: Relatar um bug
+description: Informe um comportamento incorreto do bot.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nunca cole chaves de API, senhas ou o config.yaml real.
+        Para vulnerabilidades, siga SECURITY.md.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      description: O que você fez, o que esperava e o que aconteceu.
+    validations:
+      required: true

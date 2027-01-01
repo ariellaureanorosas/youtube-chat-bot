@@ -74,21 +74,13 @@ class ResponseRouter:
         ):
             return True
         # So emojis/teclas repetidas (ex: "😂😂😂", "asdfasdfasdf").
-        if re.fullmatch(r"(.)\1{2,}", text):
-            return True
-        return False
+        return bool(re.fullmatch(r"(.)\1{2,}", text))
 
     def is_bible_question(self, raw: str) -> bool:
-        for kw in self.BIBLE_KEYWORDS:
-            if kw in raw:
-                return True
-        return False
+        return any(kw in raw for kw in self.BIBLE_KEYWORDS)
 
     def is_horario_question(self, raw: str) -> bool:
-        for kw in self.HORARIO_KEYWORDS:
-            if kw in raw:
-                return True
-        return False
+        return any(kw in raw for kw in self.HORARIO_KEYWORDS)
 
     # ------------------------------------------------------------------
     # Roteamento

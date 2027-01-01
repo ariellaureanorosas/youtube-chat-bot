@@ -8,7 +8,7 @@ if getattr(sys, "frozen", False):
     BASE_DIR = Path(sys.executable).parent
     _cfg = BASE_DIR / "config.yaml"
     if not _cfg.exists():
-        _cfg = Path(sys._MEIPASS) / "config.yaml"
+        _cfg = Path(getattr(sys, "_MEIPASS", BASE_DIR)) / "config.yaml"
 else:
     BASE_DIR = Path(__file__).resolve().parent.parent.parent
     _cfg = BASE_DIR / "config.yaml"

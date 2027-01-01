@@ -1,4 +1,5 @@
 import asyncio
+import contextlib
 import logging
 
 from PySide6.QtCore import QObject, Signal
@@ -22,6 +23,7 @@ class BotController(QObject):
         self._obs: OBSMonitor | None = None
         self._obs_enabled: bool = False
         self._running: bool = False
+        self._obs_stop_task: asyncio.Task | None = None
 
     # -----------------------------------------------------------------
     # OBS mode
@@ -70,10 +72,8 @@ class BotController(QObject):
             self._bot.stop()
         if self._bot_task and not self._bot_task.done():
             self._bot_task.cancel()
-            try:
+            with contextlib.suppress(asyncio.CancelledError):
                 await self._bot_task
-            except asyncio.CancelledError:
-                pass
         self._bot = None
         self._bot_task = None
 
@@ -125,7 +125,7 @@ class BotController(QObject):
         self._running = False
         self._do_stop()
         if self._obs:
-            asyncio.create_task(self._obs.stop_monitoring())
+            self._obs_stop_task = asyncio.create_task(self._obs.stop_monitoring())
         if self._task and not self._task.done():
             self._task.cancel()
 

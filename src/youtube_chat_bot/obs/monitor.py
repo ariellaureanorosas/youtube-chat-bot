@@ -17,9 +17,11 @@ Uso:
 """
 
 import asyncio
+import contextlib
 import logging
+from collections.abc import Callable, Coroutine
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Callable, Coroutine
+from typing import Any
 
 log = logging.getLogger("youtube_chat_bot.obs")
 
@@ -113,20 +115,16 @@ class OBSMonitor:
         self._running = False
         if self._task:
             self._task.cancel()
-            try:
+            with contextlib.suppress(asyncio.CancelledError):
                 await self._task
-            except asyncio.CancelledError:
-                pass
             self._task = None
 
     def disconnect(self) -> None:
         """Desconecta do OBS e libera recursos."""
         self._running = False
         if self._req:
-            try:
+            with contextlib.suppress(Exception):
                 self._req.disconnect()
-            except Exception:
-                pass
             self._req = None
         self._executor.shutdown(wait=False)
         self._connected = False

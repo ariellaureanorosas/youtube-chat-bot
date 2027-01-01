@@ -3,7 +3,7 @@ import asyncio
 
 from playwright.async_api import async_playwright
 
-from youtube_chat_bot.browser_utils import BROWSER_PATH, ANTI_DETECT_SCRIPT
+from youtube_chat_bot.browser_utils import ANTI_DETECT_SCRIPT, BROWSER_PATH
 from youtube_chat_bot.config import PROFILE_DIR
 
 
