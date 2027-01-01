@@ -13,6 +13,9 @@
 | **106**<br><sub>testes</sub> | **55%**<br><sub>cobertura mínima</sub> | **IA + regras**<br><sub>modos de resposta</sub> | **MIT**<br><sub>licença</sub> |
 | :---: | :---: | :---: | :---: |
 
+> [!TIP]
+> Ligue o **modo OBS**: o bot entra e sai junto com a transmissão, sem você precisar lembrar dele.
+
 ---
 
 ## Destaques
@@ -25,6 +28,17 @@
 - **Navegadores suportados**: Brave, Chrome e Chromium.
 
 <a id="como-usar"></a>
+
+## Como funciona
+
+```mermaid
+flowchart LR
+  A[Chat ao vivo] --> B[Roteador de respostas]
+  B -->|IA| C[API de IA]
+  B -->|regras| D[Respostas fixas]
+  C --> E[Resposta no chat]
+  D --> E
+```
 
 ## Como usar
 
