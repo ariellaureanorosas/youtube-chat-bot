@@ -40,6 +40,7 @@ class AIResponder:
         self._session: aiohttp.ClientSession | None = None
         self._semaphore = asyncio.Semaphore(5)
         self._last_skipped: bool = False
+        self._close_task: asyncio.Task[None] | None = None
 
         if not self.api_key:
             log.warning("OPENCODE_ZEN_API_KEY nao encontrada! IA desativada.")
@@ -50,7 +51,7 @@ class AIResponder:
             try:
                 loop = asyncio.get_event_loop()
                 if loop.is_running():
-                    loop.create_task(self._session.close())
+                    self._close_task = loop.create_task(self._session.close())
                 else:
                     loop.run_until_complete(self._session.close())
             except Exception:
@@ -230,7 +231,7 @@ class AIResponder:
                 content = data["choices"][0]["message"]["content"].strip()
                 content = self._clean_response(content)
                 return content if content else None
-        except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+        except (TimeoutError, aiohttp.ClientError) as e:
             log.warning(f"Falha no provedor de IA: {e}")
             return None
 
