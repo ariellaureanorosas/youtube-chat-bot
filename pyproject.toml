@@ -21,6 +21,9 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
+    "pytest-cov>=7.0",
+    "ruff>=0.8.0",
+    "mypy>=1.18.0",
 ]
 
 [project.scripts]
@@ -33,3 +36,39 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = "-q --cov=src/youtube_chat_bot --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "PIE", "RUF"]
+ignore = [
+    "E501",  # comprimento de linha e responsabilidade do formatador
+    "RUF001",  # caracteres ambiguos sao intencionais nos textos em portugues
+]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[tool.coverage.run]
+branch = true
+# Escopo: nucleo logico. GUI (PySide6), login, OBS e a camada de navegador
+# (Playwright) sao IO/apresentacao e ficam fora, de forma declarada.
+omit = [
+    "*/gui/*",
+    "*/app.py",
+    "*/login.py",
+    "*/__main__.py",
+    "*/obs/*",
+    "*/live_chat.py",
+]
+
+[tool.coverage.report]
+fail_under = 55
+show_missing = true
+skip_covered = true
