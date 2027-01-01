@@ -1,6 +1,7 @@
 import time
 
 import pytest
+
 from youtube_chat_bot.ai_responder import AIResponder
 
 
@@ -20,7 +21,9 @@ def make_responder(**overrides):
 
 class TestAIResponderInit:
     def test_enabled_by_default(self):
-        r = make_responder()
+        # Sem chave a IA se desativa (ver test_disabled_when_no_api_key);
+        # com chave configurada, o padrao e ligado.
+        r = make_responder(api_key="<redacted>")
         assert r.enabled is True
 
     def test_disabled_when_no_api_key(self):
